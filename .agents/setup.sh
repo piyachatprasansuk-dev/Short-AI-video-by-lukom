@@ -144,3 +144,10 @@ fi
 if [ ! -d "${REMOTION_DIR}/node_modules" ]; then
   npm --prefix "${REMOTION_DIR}" install --no-audit --no-fund
 fi
+
+# 6. Idempotently link installed skills into ~/.claude/skills and ~/.agents/skills.
+mkdir -p "${HOME}/.claude/skills" "${HOME}/.agents/skills"
+ln -sfn "${KIT_DIR}/claude-animated-shorts" "${HOME}/.claude/skills/cartoon-3d-short"
+ln -sfn "${KIT_DIR}/claude-animated-shorts" "${HOME}/.agents/skills/cartoon-3d-short"
+ln -sfn "${KIT_DIR}/line-art-animation/skills/line-art-animation" "${HOME}/.claude/skills/line-art-animation"
+ln -sfn "${KIT_DIR}/line-art-animation/skills/line-art-animation" "${HOME}/.agents/skills/line-art-animation"
